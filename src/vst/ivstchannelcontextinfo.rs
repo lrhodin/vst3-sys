@@ -1,12 +1,13 @@
 use vst3_com::interfaces::IUnknown;
-use vst3_com::{c_void, com_interface};
+use vst3_com::com_interface;
 
 use crate::base::tresult;
-use crate::vst::{CString, ColorSpec};
+use crate::utils::SharedVstPtr;
+use crate::vst::{CString, ColorSpec, IAttributeList};
 
 #[com_interface("0F194781-8D98-4ADA-BBA0-C1EFC011D8D0")]
 pub trait IInfoListener: IUnknown {
-    unsafe fn set_channel_context_infos(&self, list: *mut c_void) -> tresult;
+    unsafe fn set_channel_context_infos(&self, list: SharedVstPtr<dyn IAttributeList>) -> tresult;
 }
 
 pub enum ChannelPluginLocation {
